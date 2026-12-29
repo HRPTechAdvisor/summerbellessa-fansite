@@ -87,3 +87,5 @@ main figure:not(:has(img,video,iframe)),main .editorial-photo:not(:has(img)),mai
 
 /* Film records are typography-led, not simulated poster placeholders. */
 .film-card .editorial-record{min-height:0;gap:8px;padding:16px 20px;border-bottom:3px solid #b59a65}.film-card .editorial-record strong{font-size:clamp(1.5rem,3vw,2.2rem);max-width:none}.film-card .editorial-record:after{display:none}.film-card .editorial-record small{display:none}.film-card .editorial-record + .film-content h3{font-size:1.15rem}.dossier-records a:focus-visible,.page-turn-link:focus-visible{outline:3px solid #b59a65;outline-offset:-3px}
+
+.dossier-timeline{list-style:none;padding:0;margin:24px 0;display:grid;gap:0}.dossier-timeline li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid #d5cbb8}.dossier-timeline time{font:700 13px monospace;color:#775d2d}.dossier-timeline p{margin:4px 0}.dossier-index details{border-top:1px solid #d5cbb8;padding-top:14px}.dossier-index summary{cursor:pointer;font-weight:700}.dossier-index details p{margin-top:12px}@media(max-width:560px){.dossier-timeline li{grid-template-columns:1fr;gap:5px}}
