@@ -102,3 +102,5 @@ main figure:not(:has(img,video,iframe)),main .editorial-photo:not(:has(img)),mai
 
 /* Portfolio edition: keep navigation concise and archive optional. */
 #records-title,#selected-work,#visual-archive{scroll-margin-top:24px}.feature-art.editorial-record{min-height:180px}.film-card .film-content{display:flex;flex-direction:column;gap:12px}.film-card .film-content .project-link{margin-top:auto}.hero-copy .archive-label{font-size:12px;opacity:.85}.dossier-index details{font-size:14px}.footer-links{gap:12px}.industry-banner-grid img{max-height:320px;object-fit:cover;object-position:center 30%}
+
+.film-card .editorial-record h3{font:italic clamp(1.5rem,3vw,2.2rem)/1.05 var(--serif);letter-spacing:-.035em;color:inherit}.film-card .editorial-record{min-height:110px}.film-card .film-content .text-link{overflow-wrap:anywhere}.footer .fineprint{max-width:85ch}.preview-grid a:focus-visible{outline-offset:3px}.dossier-timeline a,.footer-links a{text-underline-offset:3px}
