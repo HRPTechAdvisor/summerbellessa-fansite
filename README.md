@@ -29,6 +29,12 @@ The modeling page distinguishes documented historical Ford representation from u
 
 ## Optional sequential browsing
 
-Every existing page now includes a persistent Previous / Next page bar. The sequence starts at Home, includes all 20 pages exactly once, and ends with an option to start again. Direct links, the original navigation, galleries, filters, and professional inquiry tools remain available. The page-turn controls are ordinary HTML links and do not require JavaScript; print views omit the bar.
+Every existing page now includes a persistent Previous / Next page bar. The sequence starts at Home, includes all 21 pages exactly once, and ends with an option to start again. Direct links, the original navigation, galleries, filters, and professional inquiry tools remain available. The page-turn controls are ordinary HTML links and do not require JavaScript; print views omit the bar.
 
 Maintain the chapter order in `page-flow.json` and run `python scripts/build_page_flow.py` to regenerate the controls after changing it. The site checks validate the entire forward and backward chain.
+
+## Final tribute
+
+The final chapter collects six unique existing portraits, 14 original photo collections, 31 distinct media records, and 15 source-linked career credit blocks. The visual reels offer previous/next and optional timed preview rotation. Playback takes place on original publisher pages. Credits can be played, paused, restarted, speed-adjusted or manually scrolled. No media plays automatically. The tribute does not assert individual festival awards, new modeling assignments or unverified recognition. No new third-party media has been copied.
+
+Regenerate tribute content with `python scripts/build_tribute.py`, followed by `python scripts/build_page_flow.py`. Check JavaScript with `node --check js/tribute.js`.

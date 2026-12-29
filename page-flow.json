@@ -1,22 +1,86 @@
 [
-  {"path": "index.html", "title": "Home"},
-  {"path": "about.html", "title": "Biography"},
-  {"path": "modeling.html", "title": "Modeling & Ford Models"},
-  {"path": "gallery.html", "title": "Photography"},
-  {"path": "media-library.html", "title": "Photo & video archive"},
-  {"path": "fan-hub.html", "title": "Fan hub"},
-  {"path": "career.html", "title": "Filmography"},
-  {"path": "amber-alert-2012.html", "title": "Amber Alert (2012)"},
-  {"path": "funny-thing-about-love.html", "title": "Funny Thing About Love"},
-  {"path": "immanence.html", "title": "Immanence"},
-  {"path": "amber-alert-2024.html", "title": "Amber Alert (2024)"},
-  {"path": "too-soon.html", "title": "Too Soon"},
-  {"path": "recognition.html", "title": "Festival recognition"},
-  {"path": "watch.html", "title": "Viewing guide"},
-  {"path": "news-post1.html", "title": "Interviews & press"},
-  {"path": "news-post2.html", "title": "Explore more"},
-  {"path": "archive.html", "title": "Research archive"},
-  {"path": "press-kit.html", "title": "Career dossier"},
-  {"path": "opportunities.html", "title": "Professional inquiries"},
-  {"path": "contact.html", "title": "Site information & contact"}
+  {
+    "path": "index.html",
+    "title": "Home"
+  },
+  {
+    "path": "about.html",
+    "title": "Biography"
+  },
+  {
+    "path": "modeling.html",
+    "title": "Modeling & Ford Models"
+  },
+  {
+    "path": "gallery.html",
+    "title": "Photography"
+  },
+  {
+    "path": "media-library.html",
+    "title": "Photo & video archive"
+  },
+  {
+    "path": "fan-hub.html",
+    "title": "Fan hub"
+  },
+  {
+    "path": "career.html",
+    "title": "Filmography"
+  },
+  {
+    "path": "amber-alert-2012.html",
+    "title": "Amber Alert (2012)"
+  },
+  {
+    "path": "funny-thing-about-love.html",
+    "title": "Funny Thing About Love"
+  },
+  {
+    "path": "immanence.html",
+    "title": "Immanence"
+  },
+  {
+    "path": "amber-alert-2024.html",
+    "title": "Amber Alert (2024)"
+  },
+  {
+    "path": "too-soon.html",
+    "title": "Too Soon"
+  },
+  {
+    "path": "recognition.html",
+    "title": "Festival recognition"
+  },
+  {
+    "path": "watch.html",
+    "title": "Viewing guide"
+  },
+  {
+    "path": "news-post1.html",
+    "title": "Interviews & press"
+  },
+  {
+    "path": "news-post2.html",
+    "title": "Explore more"
+  },
+  {
+    "path": "archive.html",
+    "title": "Research archive"
+  },
+  {
+    "path": "press-kit.html",
+    "title": "Career dossier"
+  },
+  {
+    "path": "opportunities.html",
+    "title": "Professional inquiries"
+  },
+  {
+    "path": "contact.html",
+    "title": "Site information & contact"
+  },
+  {
+    "path": "tribute.html",
+    "title": "Tribute & end credits"
+  }
 ]

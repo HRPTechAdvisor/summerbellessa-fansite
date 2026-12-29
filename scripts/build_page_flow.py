@@ -62,7 +62,7 @@ for index, page in enumerate(chapters):
     text = re.sub(r'<!-- page-flow-head:start -->.*?<!-- page-flow-head:end -->', '', text, flags=re.S)
     text = text.replace("</head>", metadata + "</head>")
     # Refresh CSS cache; all previous JavaScript and page content remain unchanged.
-    text = re.sub(r'css/style\.css\?v=[0-9-]+', 'css/style.css?v=20261229-5', text)
+    text = re.sub(r'css/style\.css\?v=[0-9-]+', 'css/style.css?v=20261229-6', text)
     path.write_text(text.rstrip() + "\n")
 
 print(f"Generated previous/next navigation for {total} chapters.")

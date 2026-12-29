@@ -42,7 +42,7 @@ for name,p in pages.items():
         if u.fragment and target.suffix==".html":assert unquote(u.fragment) in pages[target.name].ids,(name,link)
 data=json.loads((ROOT/"archive-sources.json").read_text())
 assert len(data)==78
-assert len(pages)==20
+assert len(pages)==21
 assert len({e["url"] for e in data})==len(data)
 assert all(set(e)=={"year","category","title","summary","publisher","url"} and e["url"].startswith("https://") for e in data)
 archive=(ROOT/"archive.html").read_text()
@@ -98,3 +98,18 @@ while current:
         current=None
 assert seen==order
 print(f"Passed full {len(seen)}-page navigation chain and progress indicators.")
+
+# The tribute is the final chapter; all media and photo records are included once.
+assert order[-1] == "tribute.html"
+tribute = (ROOT/"tribute.html").read_text()
+assert tribute.count("<figure data-slide>")==6
+assert tribute.count('class="tribute-clip" data-slide')==31
+assert tribute.count('class="tribute-source"')==14
+assert tribute.count('class="credit-entry"')==15
+assert "Film-level jury honor" in tribute and "Film-level audience honor" in tribute
+assert all(x["url"].replace("&","&amp;") in tribute for x in data if x["category"] in {"Video","Interview","Television","Viewing","Digital media"})
+imgs = re.findall(r'<img src="([^"]+)"', tribute)
+assert len(imgs)==len(set(imgs)), "Repeated tribute image"
+assert len(set(re.findall(r'data-select="(\d+)"',tribute)))==31
+assert all(i in pages["tribute.html"].ids for i in ["portraits","screen-roll","end-credits","credit-stage","credit-play","credit-reset","credit-speed"])
+print("Passed tribute completeness, unique images, media index, credits and final chapter checks.")
