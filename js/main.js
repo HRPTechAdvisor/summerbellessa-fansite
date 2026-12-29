@@ -1,3 +1,6 @@
+
+/* Media resilience: remove failed media tiles rather than leave empty frames. */
+(()=>{function clean(img){if(!img.closest("main")||img.closest("dialog"))return;const tile=img.closest(".video-preview");if(tile){img.remove();return;}const frame=img.closest("figure,.editorial-photo,.preview-grid > a,.fan-gallery > a,.fan-mosaic > a");if(frame && !frame.querySelector("h2,h3,p"))frame.remove();else img.remove();}for(const img of document.querySelectorAll("main img")){if(img.closest("dialog"))continue;img.addEventListener("error",()=>clean(img),{once:true});if(!img.getAttribute("src")||(img.complete&&img.naturalWidth===0))clean(img);}for(const grid of document.querySelectorAll(".preview-grid,.fan-gallery,.fan-mosaic"))if(!grid.querySelector("img"))grid.hidden=true;})();
 "use strict";
 const menu=document.querySelector("#menu-toggle"), nav=document.querySelector("#site-nav");
 if(menu&&nav){
