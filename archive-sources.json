@@ -40,6 +40,22 @@
     "url": "https://www.jeffdickamore.com/writingdirecting.html"
   },
   {
+    "year": "2025",
+    "category": "Modeling",
+    "title": "Commercial campaign and model photo index",
+    "summary": "The third-party industry database lists photos and dated LuLaRoe (2013), Boden (2014), and Amway (2022 and 2025) work. These identifications and its agency listing are database-reported, not independently confirmed by the brands or agency.",
+    "publisher": "FashionDB",
+    "url": "https://fashiondb.com/models/summer-bellessa"
+  },
+  {
+    "year": "2025",
+    "category": "Modeling",
+    "title": "Archived Amway campaign source",
+    "summary": "A September 2025 snapshot of the brand website is linked from FashionDB. The source archive does not independently identify the model; consult the database for the attribution.",
+    "publisher": "Internet Archive / Amway",
+    "url": "https://web.archive.org/web/20250902030736/https:/www.amway.com/"
+  },
+  {
     "year": "2024",
     "category": "Film",
     "title": "Amber Alert",
@@ -264,6 +280,86 @@
     "url": "https://podbay.fm/p/more-than-just-mom-with-elisha-beach/e/1584488078"
   },
   {
+    "year": "2020",
+    "category": "Video",
+    "title": "Conversation with NAMI San Fernando Valley",
+    "summary": "A public conversation with Smith hosted by the nonprofit organization.",
+    "publisher": "NAMI San Fernando Valley / YouTube",
+    "url": "https://www.youtube.com/watch?v=KlzJaYySpHo"
+  },
+  {
+    "year": "2019",
+    "category": "Television",
+    "title": "Deal or No Deal — Flying High",
+    "summary": "January 9, 2019 episode lists Smith as briefcase model 25.",
+    "publisher": "IMDb",
+    "url": "https://www.imdb.com/title/tt9452856/"
+  },
+  {
+    "year": "2019",
+    "category": "Television",
+    "title": "Deal or No Deal — Million Dollar Lane",
+    "summary": "March 6, 2019 episode credits Smith in the case 25 role.",
+    "publisher": "IMDb",
+    "url": "https://www.imdb.com/title/tt9734704/"
+  },
+  {
+    "year": "2018",
+    "category": "Television",
+    "title": "Deal or No Deal",
+    "summary": "Plex identifies her role as briefcase model 25; the series debuted in 2005, but her own IMDb credits are dated 2018–2019.",
+    "publisher": "Plex credits",
+    "url": "https://watch.plex.tv/en-GB/person/summer-bellessa"
+  },
+  {
+    "year": "2018",
+    "category": "Television",
+    "title": "Deal or No Deal — 31 episodes",
+    "summary": "The full credits list Smith as case 25 model for 31 episodes in 2018–2019.",
+    "publisher": "IMDb",
+    "url": "https://www.imdb.com/title/tt0493378/fullcredits"
+  },
+  {
+    "year": "2018",
+    "category": "Television",
+    "title": "Deal or No Deal — It Takes Two",
+    "summary": "Episode credits identify her as briefcase model 25.",
+    "publisher": "IMDb",
+    "url": "https://www.imdb.com/title/tt9433888/fullcredits/"
+  },
+  {
+    "year": "2017",
+    "category": "Modeling",
+    "title": "The Good Light Project",
+    "summary": "Industry trade publication reports The Girls with Glasses among Transitions Optical’s 2017 consumer influencer partners.",
+    "publisher": "20/20 Magazine",
+    "url": "https://www.2020mag.com/article/transitions-optical-announces-new-consumer-influencers"
+  },
+  {
+    "year": "2016",
+    "category": "Photography",
+    "title": "Swimwear fashion editorial",
+    "summary": "A March 2016 style feature credits Jaci Marie for photography and Smith as model.",
+    "publisher": "AVE Styles",
+    "url": "https://www.avestyles.com/blog/top-10-swimsuits-for-summer"
+  },
+  {
+    "year": "2016",
+    "category": "Video",
+    "title": "Instagram Adventure in Venice",
+    "summary": "A photo-making collaboration with Amy Tangerine featuring both hosts.",
+    "publisher": "Amy Tangerine / YouTube",
+    "url": "https://www.youtube.com/watch?v=r4un5C9lygU"
+  },
+  {
+    "year": "2016",
+    "category": "Video",
+    "title": "90s DIYs — The Sorry Girls collaboration",
+    "summary": "A retro craft and conversation featuring Summer and Brooke. This is a 2016 video about 1990s nostalgia, not 1990s footage.",
+    "publisher": "The Sorry Girls / YouTube",
+    "url": "https://www.youtube.com/watch?v=YoRs857cXRI"
+  },
+  {
     "year": "2015",
     "category": "Digital media",
     "title": "Toddler Stylist",
@@ -288,12 +384,44 @@
     "url": "https://www.brit.co/toddler-stylist/"
   },
   {
+    "year": "2015",
+    "category": "Photography",
+    "title": "What to wear on a cruise",
+    "summary": "A fashion and travel feature by The Girls with Glasses, including publisher-hosted photographs.",
+    "publisher": "Carnival",
+    "url": "https://www.carnival.com/awaywego/travel/wear-cruise"
+  },
+  {
+    "year": "2015",
+    "category": "Video",
+    "title": "Welcome to The Girls with Glasses!",
+    "summary": "The two hosts introduce their creative collaboration and lifestyle channel.",
+    "publisher": "Pink Ribbon Skies / YouTube",
+    "url": "https://www.youtube.com/watch?v=FIPKSgUCJ2g"
+  },
+  {
     "year": "2014",
     "category": "Digital media",
     "title": "Holiday Decorating",
     "summary": "The Design Network announced a collaborative home-decorating video series.",
     "publisher": "Original announcement",
     "url": "https://www.pr.com/press-release/583354"
+  },
+  {
+    "year": "2014",
+    "category": "Modeling",
+    "title": "Verily swimwear shoot — creative collaboration",
+    "summary": "A participant in a 2014 editorial credits Smith and Alexandra Evjen with organizing the shoot and Jaci Marie Smith with photography. This documents creative collaboration, not a claim that Smith modeled in that particular set.",
+    "publisher": "Chelsea Bird",
+    "url": "https://chelsea-bird.com/blog/2014/05/08/2014-05-tea-talk-x-verily-magazine-html/"
+  },
+  {
+    "year": "2014",
+    "category": "Video",
+    "title": "Patriotic Fashion Tips",
+    "summary": "Smith demonstrates seven red, white and blue outfit ideas.",
+    "publisher": "Pink Ribbon Skies / YouTube",
+    "url": "https://www.youtube.com/watch?v=ZGDlTIy1GCM"
   },
   {
     "year": "2013",
@@ -352,6 +480,22 @@
     "url": "https://pro.imdb.com/title/tt2093944/"
   },
   {
+    "year": "2012",
+    "category": "Video",
+    "title": "GWG Beauty Tip #3",
+    "summary": "Summer and Brooke discuss eyebrow styling and Summer’s product picks.",
+    "publisher": "Pink Ribbon Skies / YouTube",
+    "url": "https://www.youtube.com/watch?v=9WaeTDzlBc0"
+  },
+  {
+    "year": "2011",
+    "category": "Publishing",
+    "title": "ELIZA issue 13",
+    "summary": "Publisher-hosted issue listing with cover preview and fashion editorial information; the images are not all photographs of Smith.",
+    "publisher": "MagCloud",
+    "url": "https://www.magcloud.com/browse/issue/258368"
+  },
+  {
     "year": "2010",
     "category": "Digital media",
     "title": "The Girls with Glasses theme",
@@ -366,6 +510,30 @@
     "summary": "A later profile documents ELIZA’s growing national media attention and its fashion, entertainment and lifestyle coverage.",
     "publisher": "Deseret News",
     "url": "https://www.deseret.com/2009/2/16/20302187/eliza-magazine-style-and-substance/"
+  },
+  {
+    "year": "2009",
+    "category": "Modeling",
+    "title": "Ford-era professional model profile",
+    "summary": "A portfolio profile created in 2009 and last active in 2011 lists Ford representation, international markets and past commercial clients. Historical self-reported credits, not a current agency roster.",
+    "publisher": "Model Mayhem",
+    "url": "https://www.modelmayhem.com/summersmithbellessa"
+  },
+  {
+    "year": "2009",
+    "category": "Photography",
+    "title": "Historical modeling portfolio",
+    "summary": "The professional portfolio listing identifies six photographs; image access may be restricted. The photos have not been copied.",
+    "publisher": "Model Mayhem",
+    "url": "https://www.modelmayhem.com/portfolio/1231916/viewall"
+  },
+  {
+    "year": "2009",
+    "category": "Publishing",
+    "title": "Fashion publishing and Ford modeling background",
+    "summary": "The February 2009 campus newspaper article reports Smith’s Ford modeling background and 2007 launch of ELIZA.",
+    "publisher": "The Daily Universe",
+    "url": "https://newsnet.byu.edu/pdf/du20090223.pdf#page=5"
   },
   {
     "year": "2008",
@@ -416,14 +584,6 @@
     "url": "https://newsnet.byu.edu/pdf/du20070905.pdf#page=11"
   },
   {
-    "year": "2005",
-    "category": "Television",
-    "title": "Deal or No Deal",
-    "summary": "Plex lists her appearance as briefcase model number 25 for the series.",
-    "publisher": "Plex credits",
-    "url": "https://watch.plex.tv/en-GB/person/summer-bellessa"
-  },
-  {
     "year": "Career",
     "category": "Modeling",
     "title": "Modeling and creative direction",
@@ -454,5 +614,13 @@
     "summary": "Smith’s public professional biography describes founding Pink Ribbon Skies to develop film and multimedia projects, building on her publishing and digital-media work.",
     "publisher": "IMDb biography",
     "url": "https://www.imdb.com/name/nm5045573/bio/"
+  },
+  {
+    "year": "Career",
+    "category": "Photography",
+    "title": "Woodland bridal editorial",
+    "summary": "A 24-image styled bridal session credits Smith as the model, Red Poppy Photo as photographer and Carol Hannah as gown designer. The publication date was not established.",
+    "publisher": "Wedding Chicks",
+    "url": "https://www.weddingchicks.com/trendings/bridal-portrait-ideas-in-the-woods/"
   }
 ]

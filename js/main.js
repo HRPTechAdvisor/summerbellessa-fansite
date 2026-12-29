@@ -108,3 +108,24 @@ if(proposalForm){
     const anchor=document.createElement("a");anchor.href=url;anchor.download="summer-smith-project-inquiry.txt";document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Draft ready to download.";
   });
 }
+
+
+/* Photo / video library: static results, progressively enhanced filters. */
+const visualResults=document.querySelector("#visual-results");
+if(visualResults){
+  const controls=document.querySelector("#visual-controls"), search=document.querySelector("#visual-search"), kind=document.querySelector("#visual-kind"), era=document.querySelector("#visual-era"), count=document.querySelector("#visual-count"), empty=document.querySelector("#visual-empty");
+  const items=[...visualResults.querySelectorAll(".media-item")], groups=[...visualResults.querySelectorAll("[data-media-group]")];controls.hidden=false;
+  const query=new URLSearchParams(location.search);
+  search.value=(query.get("q")||"").slice(0,200);
+  const setOption=(select,value)=>{select.value=[...select.options].some(o=>o.value===value)?value:""};setOption(kind,query.get("kind")||"");setOption(era,query.get("era")||"");
+  const update=()=>{
+    const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let visible=0;
+    items.forEach(item=>{item.hidden=Boolean((kind.value&&kind.value!==item.dataset.kind)||(era.value&&era.value!==item.dataset.era)||terms.some(t=>!item.dataset.search.includes(t)));if(!item.hidden)visible++});
+    groups.forEach(group=>group.hidden=![...group.querySelectorAll(".media-item")].some(item=>!item.hidden));
+    count.textContent=visible+" of "+items.length+" collections & videos";empty.hidden=visible!==0;
+    const params=new URLSearchParams();if(search.value.trim())params.set("q",search.value.trim());if(kind.value)params.set("kind",kind.value);if(era.value)params.set("era",era.value);
+    const url=new URL(location.href);url.search=params.toString();try{history.replaceState(null,"",url)}catch(error){}
+  };
+  search.addEventListener("input",update);kind.addEventListener("change",update);era.addEventListener("change",update);
+  document.querySelector("#visual-reset").addEventListener("click",()=>{search.value="";kind.value="";era.value="";update();search.focus()});update();
+}

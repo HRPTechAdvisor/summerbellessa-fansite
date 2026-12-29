@@ -2,11 +2,11 @@
 
 An original static editorial site by HRPTechAdvisor documenting public work in film, fashion, publishing and digital media. The site is not a talent agency, official representative or booking service.
 
-- Eighteen responsive pages, including a print-ready career dossier.
-- 57 source-linked entries, searchable by keyword, category and year, with shareable filters and sortable with progressive enhancement.
-- Five detailed project profiles, viewing guide, festival recognition, career timeline and a six-photo gallery using original repository files. No new photos or film posters are copied.
+- Twenty responsive pages, including a print-ready career dossier.
+- 78 source-linked entries, searchable by keyword, category and year, with shareable filters and sortable with progressive enhancement.
+- Five detailed project profiles, viewing guide, festival recognition, career timeline and a six-photo gallery using original repository files. No new publisher photographs or film posters are copied. The photo/video archive links to original collections and uses public YouTube video previews.
 - Public profile and festival program support the display name. Historic credits are explained once on the biography page; source URLs retain their original publisher paths.
-- No account creation, tracking, external scripts or paid services. Rights to the existing photographs remain unverified.
+- No account creation, site analytics, external scripts or paid services. YouTube thumbnail requests are the only new third-party media requests. Rights to the existing photographs remain unverified.
 
 ## Development
 
@@ -21,3 +21,8 @@ Every page includes canonical and social metadata, WebPage structured data, and 
 ## Fan experience and professional inquiries
 
 The fan hub provides curated public career updates, photographs and links to original social channels. The independent industry-inquiries page helps producers, casting teams and brands draft a paid-project brief locally. It does not submit or store form data, guarantee availability, represent the subject, negotiate terms or process payments. The public professional profile and social channels are primary contact routes. The website maintainer is an authorized backup routing contact only.
+
+
+## Modeling & media archive
+
+The modeling page distinguishes documented historical Ford representation from unconfirmed modern agency and campaign listings. It includes the earliest approximate career dates, runway, print and TV credits, and a research contribution guide. The visual archive includes 14 source collections and 10 original video links with media/decade filters, preserving publisher control of all media.
