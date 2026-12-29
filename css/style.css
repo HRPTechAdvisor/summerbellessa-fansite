@@ -70,3 +70,7 @@ body{padding-bottom:calc(var(--page-turn-height) + env(safe-area-inset-bottom,0p
 }
 @media(max-width:350px){.page-turn-inner{grid-template-columns:minmax(0,1fr) 67px minmax(0,1fr);gap:4px}.page-turner .page-turn-link{padding:7px;gap:4px}.page-turn-copy strong{font-size:11px}.page-turn-arrow{font-size:15px}}
 @media print{.page-turner{display:none!important}body{padding-bottom:0!important}html{scroll-padding-bottom:0}}
+
+/* Avoid blank image frames when an image has no source. */
+main img:not([src]),main img[src=""]{display:none!important}
+.page-turner{visibility:visible!important;opacity:1!important;z-index:1000}
