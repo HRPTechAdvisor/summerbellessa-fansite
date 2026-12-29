@@ -66,4 +66,3 @@ assert "Ford Models" in (ROOT/"modeling.html").read_text()
 assert "2018–2019" in (ROOT/"modeling.html").read_text()
 assert "31 episodes" in (ROOT/"modeling.html").read_text()
 print(f"Passed {len(pages)} HTML pages, local links and anchors, {len(data)} references and display name checks.")
-
