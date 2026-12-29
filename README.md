@@ -26,3 +26,9 @@ The fan hub provides curated public career updates, photographs and links to ori
 ## Modeling & media archive
 
 The modeling page distinguishes documented historical Ford representation from unconfirmed modern agency and campaign listings. It includes the earliest approximate career dates, runway, print and TV credits, and a research contribution guide. The visual archive includes 14 source collections and 10 original video links with media/decade filters, preserving publisher control of all media.
+
+## Optional sequential browsing
+
+Every existing page now includes a persistent Previous / Next page bar. The sequence starts at Home, includes all 20 pages exactly once, and ends with an option to start again. Direct links, the original navigation, galleries, filters, and professional inquiry tools remain available. The page-turn controls are ordinary HTML links and do not require JavaScript; print views omit the bar.
+
+Maintain the chapter order in `page-flow.json` and run `python scripts/build_page_flow.py` to regenerate the controls after changing it. The site checks validate the entire forward and backward chain.

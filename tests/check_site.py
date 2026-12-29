@@ -7,9 +7,16 @@ from urllib.parse import urlsplit, unquote
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
     def __init__(self):
-        super().__init__();self.refs=[];self.ids=[];self.copy=[];self.h1=0;self.in_script=False
+        super().__init__();self.refs=[];self.ids=[];self.copy=[];self.h1=0;self.in_script=False;self.turn_links={};self.turn_number=None;self.turn_progress=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=="nav" and a.get("aria-label")=="Page-by-page navigation": self.turn_number=int(a["data-page-number"])
+        if tag=="a" and "data-page-turn" in a:
+            direction=a["data-page-turn"]
+            assert direction not in self.turn_links
+            self.turn_links[direction]=a["href"]
+        if tag=="progress" and a.get("aria-label")=="Archive page position":
+            self.turn_progress=(int(a["value"]),int(a["max"]))
         if "id" in a:self.ids.append(a["id"])
         if tag=="h1":self.h1+=1
         if tag in ("script","style"):self.in_script=True
@@ -66,3 +73,28 @@ assert "Ford Models" in (ROOT/"modeling.html").read_text()
 assert "2018–2019" in (ROOT/"modeling.html").read_text()
 assert "31 episodes" in (ROOT/"modeling.html").read_text()
 print(f"Passed {len(pages)} HTML pages, local links and anchors, {len(data)} references and display name checks.")
+
+
+# Walk the actual forward/back links; each page must be reachable once.
+flow=json.loads((ROOT/"page-flow.json").read_text())
+order=[p["path"] for p in flow]
+assert len(order)==len(pages)==len(set(order))
+assert set(order)==set(pages)
+assert order[0]=="index.html"
+seen=[]
+current=order[0]
+while current:
+    assert current not in seen, ("page flow loop",current)
+    seen.append(current)
+    p=pages[current]
+    assert p.turn_number==len(seen)
+    assert p.turn_progress==(len(seen),len(order))
+    assert p.turn_links.get("prev")== (seen[-2] if len(seen)>1 else None)
+    if "next" in p.turn_links:
+        assert "restart" not in p.turn_links
+        current=p.turn_links["next"]
+    else:
+        assert p.turn_links.get("restart")==order[0]
+        current=None
+assert seen==order
+print(f"Passed full {len(seen)}-page navigation chain and progress indicators.")

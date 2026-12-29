@@ -31,3 +31,42 @@
 /* Fashion career and visual archive */
 .fashion-hero{background:#232920;color:#f8f4e8;padding:clamp(32px,6vw,88px) 0}.fashion-hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(26px,6vw,90px);align-items:center}.fashion-hero h1{font-size:clamp(3.2rem,7.5vw,7rem);line-height:.94;margin:14px 0 24px;letter-spacing:-.045em}.fashion-hero .eyebrow{color:#d7bd8b}.fashion-hero .lede{color:#eee6d9}.fashion-hero .button.outline{color:#f8f4e8;border-color:#b5aa94}.fashion-hero figure{margin:0}.fashion-hero figure img{width:100%;height:clamp(320px,48vw,580px);object-fit:cover;object-position:center 40%;display:block}.fashion-hero figcaption{color:#d5cdbd;font-size:.8rem;margin-top:10px}.market-list{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.market-list span{border:1px solid #b8ad96;border-radius:30px;padding:8px 14px;font-size:.88rem}.archive-feature{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);border:1px solid #d6cdbd;background:#f7f1e7;align-items:center;overflow:hidden}.archive-feature img{width:100%;height:100%;min-height:260px;max-height:350px;object-fit:cover;object-position:center 35%}.archive-feature>div{padding:clamp(20px,4vw,48px)}.archive-feature h2{margin:10px 0}.media-filter{display:grid;grid-template-columns:2fr 1.2fr 1fr auto;gap:14px;align-items:end;padding:18px;background:#f4eee4;border:1px solid #d5ccbb;margin-bottom:16px}.media-filter label{display:grid;gap:7px;font-size:.84rem;font-weight:700}.media-filter input,.media-filter select{width:100%;min-width:0;padding:12px;background:#fffdf7;border:1px solid #bfb5a3;font:inherit;color:#1d211e;border-radius:0;min-height:46px}.media-section{padding-top:48px}.video-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.video-card{border:1px solid #d6cdbd;background:#fffdf7;min-width:0;display:flex;flex-direction:column}.video-preview{aspect-ratio:16/9;display:grid;place-items:center;position:relative;background:#252b25;overflow:hidden;color:white}.video-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.video-play{position:relative;display:grid;place-items:center;width:55px;height:55px;border-radius:50%;background:#1e211eeb;border:1px solid #fff9;box-shadow:0 3px 18px #0005;font-size:20px}.video-preview:hover .video-play{background:#8d542b}.video-info{padding:18px;display:flex;flex-direction:column;align-items:flex-start;flex:1}.video-info h3{margin:4px 0 10px}.video-info p:not(.meta){flex:1}.media-item[hidden],[data-media-group][hidden],#visual-controls[hidden],#visual-empty[hidden]{display:none!important}
 @media(max-width:900px){.media-filter{grid-template-columns:1fr 1fr}.video-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.fashion-hero-grid,.archive-feature,.media-filter,.video-gallery{grid-template-columns:1fr}.fashion-hero figure img{height:390px}.archive-feature img{min-height:210px;max-height:280px}.media-filter button{width:100%}.video-info h3{font-size:1.25rem}}
+
+/* Optional page-by-page reader. Existing navigation, layout, and content remain unchanged. */
+:root{--page-turn-height:82px}
+html{scroll-padding-bottom:calc(var(--page-turn-height) + env(safe-area-inset-bottom,0px) + 16px)}
+body{padding-bottom:calc(var(--page-turn-height) + env(safe-area-inset-bottom,0px))}
+.page-turner{position:fixed;inset:auto 0 0;display:block;z-index:75;background:#fbf9f4;border-top:1px solid var(--line);box-shadow:0 -5px 24px #21252012;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));color:var(--ink)}
+.js-nav nav.page-turner:not(.open){display:block}
+.page-turn-inner{width:min(1200px,100%);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,0.66fr) minmax(0,1fr);align-items:center;gap:14px}
+.page-turner .page-turn-link{display:flex;align-items:center;gap:12px;min-height:54px;min-width:0;padding:8px 14px;border:1px solid var(--line);text-decoration:none;white-space:normal;color:var(--green);transition:background .15s,color .15s}
+.page-turner .page-turn-prev{justify-self:start;background:var(--paper);max-width:100%}
+.page-turner .page-turn-prev:hover{background:var(--cream)}
+.page-turner .page-turn-next,.page-turner .page-turn-restart{justify-self:end;background:var(--green);border-color:var(--green);color:#fff;max-width:100%}
+.page-turner .page-turn-next:hover,.page-turner .page-turn-restart:hover{background:#394d40;color:#fff}
+.page-turn-copy{display:grid;gap:2px;min-width:0;line-height:1.2}
+.page-turn-copy strong{font-size:14px;font-weight:720}
+.page-turn-copy small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;opacity:.85}
+.page-turn-arrow{font-size:20px;line-height:1;flex-shrink:0}
+.page-turn-position{display:grid;min-width:0;justify-items:center;gap:5px;text-align:center;line-height:1.15}
+.page-turn-count{font-size:12px;font-weight:700;white-space:nowrap}
+.page-turn-current{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.page-turn-position progress{display:block;width:min(100%,110px);height:3px;border:0;appearance:none;background:var(--line);color:var(--accent);overflow:hidden;border-radius:4px}
+.page-turn-position progress::-webkit-progress-bar{background:var(--line)}
+.page-turn-position progress::-webkit-progress-value{background:var(--accent)}
+.page-turn-position progress::-moz-progress-bar{background:var(--accent)}
+.page-turn-start{font-size:12px;color:var(--muted);padding:0 6px}
+@media(max-width:560px){
+  :root{--page-turn-height:84px}
+  .page-turn-inner{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:6px}
+  .page-turner .page-turn-link{width:100%;min-height:56px;gap:6px;padding:8px}
+  .page-turner .page-turn-next,.page-turner .page-turn-restart{justify-content:space-between}
+  .page-turn-copy strong{font-size:12px;white-space:normal}
+  .page-turn-copy small{font-size:10px}
+  .page-turn-arrow{font-size:17px}
+  .page-turn-count{font-size:11px}
+  .page-turn-current{font-size:10px}
+  .page-turn-start{font-size:11px;padding:0}
+}
+@media(max-width:350px){.page-turn-inner{grid-template-columns:minmax(0,1fr) 67px minmax(0,1fr);gap:4px}.page-turner .page-turn-link{padding:7px;gap:4px}.page-turn-copy strong{font-size:11px}.page-turn-arrow{font-size:15px}}
+@media print{.page-turner{display:none!important}body{padding-bottom:0!important}html{scroll-padding-bottom:0}}
