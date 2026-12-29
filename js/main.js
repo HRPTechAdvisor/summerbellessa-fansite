@@ -77,3 +77,34 @@ for(const button of document.querySelectorAll("[data-share]")){
   button.hidden=false;
   button.addEventListener("click",async()=>{const status=button.parentElement.querySelector(".share-status");try{if(navigator.share){await navigator.share({title:document.title,url:location.href});status.textContent="Shared"}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);status.textContent="Link copied"}else{status.textContent="Copy the URL from your address bar."}}catch(e){if(e.name!=="AbortError")status.textContent="Copy the URL from your address bar."}});
 }
+
+/* Privacy-preserving professional inquiry builder: no server requests or storage. */
+const proposalForm=document.querySelector("#proposal-form");
+if(proposalForm){
+  proposalForm.hidden=false;
+  const output=document.querySelector("#proposal-output"),draft=document.querySelector("#proposal-text"),feedback=document.querySelector("#proposal-feedback"),status=document.querySelector("#proposal-output-status"),emailLink=document.querySelector("#proposal-email");
+  const backupAddress="sjsmithtech@gmail.com";
+  let subject="Summer Smith professional inquiry";
+  const updateMail=()=>{emailLink.href="mailto:"+backupAddress+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(draft.value)};
+  proposalForm.addEventListener("submit",event=>{
+    event.preventDefault();
+    if(!proposalForm.reportValidity())return;
+    const values=new FormData(proposalForm),get=key=>String(values.get(key)||"").trim();
+    if(["name","email","type","title","budget","summary"].some(k=>!get(k))){feedback.textContent="Please complete the required fields.";return}
+    subject="Paid project inquiry for Summer Smith: "+get("title").replace(/[\r\n]+/g," ");
+    const lines=[
+      "Hello,","","I'd like to share a potential paid creative opportunity for Summer Smith.","",
+      "Project: "+get("title"),"Category: "+get("type"),"Contact: "+get("name"),"Company / production: "+(get("company")||"Not specified"),"Business email: "+get("email"),
+      "Proposed compensation: "+get("budget"),"Timeline: "+(get("timeline")||"To discuss"),"Location / format: "+(get("location")||"To discuss"),"Rights / usage: "+(get("usage")||"To discuss"),"",
+      "Project brief:",get("summary"),"","Please let me know the appropriate process for discussing project fit, availability and terms. This is an initial inquiry, not a contract or booking.","","Thank you,",get("name")
+    ];
+    draft.value=lines.join("\n");updateMail();output.hidden=false;status.textContent="";feedback.textContent="Draft generated. Review before sending.";output.scrollIntoView({behavior:"auto",block:"start"});draft.focus();
+  });
+  draft.addEventListener("input",updateMail);
+  proposalForm.addEventListener("reset",()=>{output.hidden=true;draft.value="";status.textContent="";feedback.textContent="";emailLink.href="mailto:"+backupAddress});
+  document.querySelector("#proposal-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(draft.value);status.textContent="Draft copied."}catch(error){draft.focus();draft.select();status.textContent="Select and copy the draft manually."}});
+  document.querySelector("#proposal-download").addEventListener("click",()=>{
+    const url=URL.createObjectURL(new Blob([subject+"\n\n"+draft.value],{type:"text/plain;charset=utf-8"}));
+    const anchor=document.createElement("a");anchor.href=url;anchor.download="summer-smith-project-inquiry.txt";document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Draft ready to download.";
+  });
+}

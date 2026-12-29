@@ -35,7 +35,7 @@ for name,p in pages.items():
         if u.fragment and target.suffix==".html":assert unquote(u.fragment) in pages[target.name].ids,(name,link)
 data=json.loads((ROOT/"archive-sources.json").read_text())
 assert len(data)==57
-assert len(pages)==16
+assert len(pages)==18
 assert len({e["url"] for e in data})==len(data)
 assert all(set(e)=={"year","category","title","summary","publisher","url"} and e["url"].startswith("https://") for e in data)
 archive=(ROOT/"archive.html").read_text()
@@ -55,6 +55,9 @@ for path in pages:
     assert canonical in locations
     assert f'<link rel="canonical" href="{canonical}">' in raw
     assert 'application/ld+json' in raw
+assert "proposal-form" in (ROOT/"opportunities.html").read_text()
+assert "not a confirmed booking" in (ROOT/"opportunities.html").read_text()
+assert "Fan hub" in (ROOT/"index.html").read_text()
 assert "Best Narrative Premiere" in (ROOT/"recognition.html").read_text()
 assert "Official Selection Narrative Audience Choice" in (ROOT/"recognition.html").read_text()
 print(f"Passed {len(pages)} HTML pages, local links and anchors, {len(data)} references and display name checks.")
