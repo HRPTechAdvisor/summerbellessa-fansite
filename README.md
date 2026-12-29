@@ -1,5 +1,15 @@
-# Summer Bellessa Fan Archive
-Original responsive editorial website developed by Sean J. Smith / HRPTechAdvisor. Layout inspired by general celebrity fan-archive patterns, including categorized media and photo galleries; no Sydney Sweeney site code, branding, copy or images imported. Reuses only the seven existing repository photo files. Placeholder images are not displayed. Public biography and career references are linked on the pages. The owner reports subject permission; individual photograph copyrights and third-party rights have not been independently verified. No claim of official representation or personal relationship is made. Site contact is for maintenance, not talent booking. Static hosting, no new paid service.
+# Summer Smith — Independent Career Archive
 
-## Research expansion
-24 public professional references, searchable by keyword and category. Selected film and television credits, original summaries, publishing history, public interviews and film coverage. Additional photographs are linked at original publishers, not copied; no new image reuse license was verified. No private addresses, family dossiers or private contact details. Existing local photos are preserved as supplied by the repository owner. Research snapshot: 2026-11-27.
+An original static editorial site by HRPTechAdvisor documenting public work in film, fashion, publishing and digital media. The site is not a talent agency, official representative or booking service.
+
+- Nine responsive pages, including a print-ready career dossier.
+- 40 source-linked entries, searchable and sortable with progressive enhancement.
+- Selected screen credits, career timeline and a six-photo gallery using original repository files. No new photos or film posters are copied.
+- Public profile and festival program support the display name. Historic credits are explained once on the biography page; source URLs retain their original publisher paths.
+- No account creation, tracking, external scripts or paid services. Rights to the existing photographs remain unverified.
+
+## Development
+
+Serve the repository from its root with `python -m http.server 8000`. Run `python tests/check_site.py` to validate HTML links, names and citation data; run `node --check js/main.js` for JavaScript syntax. The gallery, search and navigation use progressively enhanced native HTML and JavaScript. Source summaries are rendered into HTML so readers can access them even without JavaScript.
+
+Research reviewed December 2026. Update archive-sources.json and corresponding HTML entries together.
