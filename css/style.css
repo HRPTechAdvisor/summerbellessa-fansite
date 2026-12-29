@@ -84,3 +84,6 @@ main figure:not(:has(img,video,iframe)),main .editorial-photo:not(:has(img)),mai
 .hero-image:has(img){min-height:0;aspect-ratio:4/5}.hero-grid{align-items:center}.preview-grid,.fan-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
 .film-art{min-height:130px;gap:12px}.video-feature .film-art{min-height:160px}.video-preview:not(:has(img)){aspect-ratio:auto;min-height:64px}.video-preview:not(:has(img)) .video-play{width:40px;height:40px}
 @media(max-width:560px){.hero-grid{gap:16px}.hero-image:has(img){aspect-ratio:4/5}.film-art{min-height:120px}.preview-grid,.fan-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}}
+
+/* Film records are typography-led, not simulated poster placeholders. */
+.film-card .editorial-record{min-height:0;gap:8px;padding:16px 20px;border-bottom:3px solid #b59a65}.film-card .editorial-record strong{font-size:clamp(1.5rem,3vw,2.2rem);max-width:none}.film-card .editorial-record:after{display:none}.film-card .editorial-record small{display:none}.film-card .editorial-record + .film-content h3{font-size:1.15rem}.dossier-records a:focus-visible,.page-turn-link:focus-visible{outline:3px solid #b59a65;outline-offset:-3px}
