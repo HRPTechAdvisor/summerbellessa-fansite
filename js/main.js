@@ -10,22 +10,45 @@ if(menu&&nav){
 }
 const results=document.querySelector("#archive-results");
 if(results){
-  const search=document.querySelector("#archive-search"), category=document.querySelector("#archive-category"), sort=document.querySelector("#archive-sort"), count=document.querySelector("#archive-count"), empty=document.querySelector("#archive-empty");
+  const search=document.querySelector("#archive-search"), category=document.querySelector("#archive-category"), yearFilter=document.querySelector("#archive-year"), sort=document.querySelector("#archive-sort"), count=document.querySelector("#archive-count"), empty=document.querySelector("#archive-empty");
   const cards=[...results.querySelectorAll(".archive-entry")];
   document.querySelector("#archive-controls").hidden=false;
+  const query=new URLSearchParams(location.search);
+  const allowed=(select,value)=>[...select.options].some(o=>o.value===value)?value:"";
+  search.value=(query.get("q")||"").slice(0,300);
+  category.value=allowed(category,query.get("category")||"");
+  if(yearFilter)yearFilter.value=allowed(yearFilter,query.get("year")||"");
+  sort.value=allowed(sort,query.get("sort")||"newest")||"newest";
+  const permalink=()=>{
+    const params=new URLSearchParams();
+    if(search.value.trim())params.set("q",search.value.trim());
+    if(category.value)params.set("category",category.value);
+    if(yearFilter?.value)params.set("year",yearFilter.value);
+    if(sort.value!=="newest")params.set("sort",sort.value);
+    const url=new URL(location.href);url.search=params.toString();return url;
+  };
   const update=()=>{
-    const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean), cat=category.value;
+    const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean),cat=category.value,selectedYear=yearFilter?.value||"";
     const year=c=>Number(c.dataset.year)||0;
     const sorted=[...cards].sort((a,b)=>sort.value==="title"?a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent):sort.value==="oldest"?(year(a)||9999)-(year(b)||9999):year(b)-year(a));
     let visible=0;
-    for(const card of sorted){card.hidden=Boolean((cat&&card.dataset.category!==cat)||terms.some(t=>!card.dataset.search.includes(t)));if(!card.hidden)visible++;results.append(card)}
+    for(const card of sorted){card.hidden=Boolean((cat&&card.dataset.category!==cat)||(selectedYear&&card.dataset.year!==selectedYear)||terms.some(t=>!card.dataset.search.includes(t)));if(!card.hidden)visible++;results.append(card)}
     count.textContent=visible+" of "+cards.length+" references";
     empty.hidden=visible!==0;
+    try{history.replaceState(null,"",permalink())}catch(error){/* static file previews may restrict history */}
   };
-  const reset=()=>{search.value="";category.value="";sort.value="newest";update();search.focus()};
+  const reset=()=>{search.value="";category.value="";if(yearFilter)yearFilter.value="";sort.value="newest";update();search.focus()};
   search.addEventListener("input",update);category.addEventListener("change",update);sort.addEventListener("change",update);
+  yearFilter?.addEventListener("change",update);
   document.querySelector("#archive-reset").addEventListener("click",reset);
-  document.querySelector("[data-reset-archive]").addEventListener("click",reset);update();
+  document.querySelector("[data-reset-archive]").addEventListener("click",reset);
+  const shareSearch=document.querySelector("[data-share-search]");
+  if(shareSearch){shareSearch.hidden=false;shareSearch.addEventListener("click",async()=>{
+    const status=document.querySelector(".search-share-status");
+    try{await navigator.clipboard.writeText(permalink().href);status.textContent="Search link copied."}
+    catch(error){status.textContent="Copy the URL from your address bar."}
+  })}
+  update();
 }
 const filters=[...document.querySelectorAll("[data-role-filter]")];
 if(filters.length){
